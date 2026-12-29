@@ -1,0 +1,8 @@
+{
+  "name": "cell-odyssey-scientific-report",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "katex": "0.19.4"
+  }
+}

@@ -1,0 +1,41 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+license = "Apache-2.0"
+repository = "https://github.com/REASY/cell-odyssey"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unreachable_pub = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cast_possible_wrap = "deny"
+dbg_macro = "deny"
+debug_assert_with_mut_call = "deny"
+disallowed_methods = "deny"
+exit = "deny"
+expect_used = "deny"
+invalid_upcast_comparisons = "deny"
+large_futures = "deny"
+large_stack_arrays = "deny"
+large_stack_frames = "deny"
+large_types_passed_by_value = "deny"
+map_err_ignore = "deny"
+panic = "deny"
+todo = "deny"
+unchecked_time_subtraction = "deny"
+unimplemented = "deny"
+unwrap_used = "deny"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+thiserror = "2"
+vita-model = { path = "crates/vita-model" }
+vita-solver = { path = "crates/vita-solver" }
+vita-engine = { path = "crates/vita-engine" }

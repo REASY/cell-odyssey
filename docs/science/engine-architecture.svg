@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="658" viewBox="0 0 1120 658" role="img" aria-labelledby="title desc">
+<title id="title">InnerCosmos execution paths and state ownership</title>
+<desc id="desc">The same Rust source runs natively or in a browser worker. Rust owns the accepted state and can execute the entire experiment on the CPU. An optional WebGPU compute device inside the worker can return a trial for Rust to check. The main thread receives accepted records and sends snapshots to an independent WebGPU renderer.</desc>
+<defs>
+  <marker id="teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#187775" d="M0 0L7 3.5L0 7Z"/></marker>
+  <marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#305970" d="M0 0L7 3.5L0 7Z"/></marker>
+  <marker id="ochre" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#9b571e" d="M0 0L7 3.5L0 7Z"/></marker>
+</defs>
+<rect width="1120" height="658" fill="white"/>
+<g font-family="Lato, Arial, sans-serif" fill="#173f56">
+  <rect x="6" y="5" width="1108" height="98" rx="12" fill="#153e56"/>
+  <text x="560" y="46" fill="white" font-size="30" font-weight="700" text-anchor="middle">Shared Rust source</text>
+  <text x="560" y="80" fill="#d5eeee" font-size="23" text-anchor="middle">Model validation   ·   Binary64 state   ·   Adaptive solver   ·   Events and balances</text>
+  <g fill="none" stroke="#305970" stroke-width="3" marker-end="url(#blue)">
+    <path d="M168 103V159"/>
+    <path d="M534 103V159"/>
+  </g>
+  <g font-size="21" font-weight="700" fill="#305970">
+    <text x="188" y="140">Native build</text>
+    <text x="554" y="140">Wasm build</text>
+  </g>
+  <rect x="7" y="165" width="322" height="257" rx="12" fill="#eff5f9" stroke="#92b4c7" stroke-width="2"/>
+  <rect x="364" y="165" width="749" height="257" rx="12" fill="#e9f6f3" stroke="#78b8ae" stroke-width="2"/>
+  <g font-weight="700" font-size="20" letter-spacing="2">
+    <text x="31" y="204">NATIVE PROCESS</text>
+    <text x="389" y="204" fill="#106e69">BROWSER WORKER</text>
+  </g>
+  <rect x="386" y="225" width="300" height="174" rx="10" fill="white" stroke="#78b8ae" stroke-width="2"/>
+  <rect x="840" y="225" width="250" height="174" rx="10" fill="#fff5e6" stroke="#c58b4e" stroke-width="2"/>
+  <g font-size="26" font-weight="700">
+    <text x="31" y="269">Research CLI</text>
+    <text x="405" y="269">Rust via WebAssembly</text>
+    <text x="861" y="269" fill="#884910">WebGPU compute</text>
+  </g>
+  <g font-size="22">
+    <text x="31" y="310">CPU reference</text>
+    <text x="31" y="342">Run experiments</text>
+    <text x="31" y="374">and validate models.</text>
+    <text x="405" y="310">CPU reference and fallback</text>
+    <text x="405" y="342">Check trials and commit</text>
+    <text x="405" y="374">state and biological time.</text>
+    <text x="861" y="310" fill="#884910" font-weight="700">Optional</text>
+    <text x="861" y="342">Evaluate selected</text>
+    <text x="861" y="374">operations in WGSL.</text>
+  </g>
+  <g fill="none" stroke="#9b571e" stroke-width="3" marker-end="url(#ochre)">
+    <path d="M686 282H834"/>
+    <path d="M840 359H692"/>
+  </g>
+  <g font-size="21" font-weight="700" fill="#884910" text-anchor="middle">
+    <text x="763" y="267">Job</text>
+    <text x="763" y="344">Trial</text>
+  </g>
+  <g stroke-width="3" fill="none">
+    <path d="M168 422V499" stroke="#305970" marker-end="url(#blue)"/>
+    <path d="M405 422V499" stroke="#187775" marker-end="url(#teal)"/>
+    <path d="M1073 506V428" stroke="#305970" marker-end="url(#blue)"/>
+  </g>
+  <g font-size="21" font-weight="700">
+    <text x="188" y="471">Records</text>
+    <text x="425" y="471" fill="#106e69">Records and snapshots</text>
+    <text x="1054" y="471" text-anchor="end">Timed commands</text>
+  </g>
+  <rect x="7" y="506" width="322" height="145" rx="12" fill="#f8fafb" stroke="#a8bdc8" stroke-width="2"/>
+  <rect x="364" y="506" width="749" height="145" rx="12" fill="#f8fafb" stroke="#a8bdc8" stroke-width="2"/>
+  <g font-size="26" font-weight="700">
+    <text x="31" y="552">Scientific archive</text>
+    <text x="389" y="552">TypeScript main thread</text>
+  </g>
+  <g font-size="22">
+    <text x="31" y="590">Observations, errors,</text>
+    <text x="31" y="622">replay and comparison</text>
+    <text x="389" y="590">Store every sample.</text>
+    <text x="389" y="622">Send selected frames.</text>
+  </g>
+  <path d="M681 579H792" stroke="#187775" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="800" y="527" width="290" height="103" rx="9" fill="#176f70"/>
+  <text x="945" y="571" font-size="26" font-weight="700" fill="white" text-anchor="middle">WebGPU rendering</text>
+  <text x="945" y="605" font-size="22" fill="white" text-anchor="middle">Read-only snapshots</text>
+</g>
+</svg>

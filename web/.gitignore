@@ -1,0 +1,5 @@
+/node_modules/
+/public/pkg/
+/dist/
+/test-results/
+/playwright-report/

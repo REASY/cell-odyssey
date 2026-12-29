@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A Cell Odyssey · Research Lab</title>
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <script defer src="./install.js"></script>
+    <script type="module" src="./lab.js"></script>
+  </head>
+  <body>
+    <template id="view-lab" data-title="A Cell Odyssey · Research Lab">
+      <link rel="stylesheet" href="./style.css" />
+      <link rel="stylesheet" href="./lab-nav.css" />
+    <header>
+      <div class="wrap mast">
+        <span class="brand">
+          <img src="./cell-odyssey.svg" width="34" height="34" alt="" />A Cell Odyssey
+        </span>
+        <nav class="lab-nav" aria-label="Experiments">
+          <span aria-current="page">Research Lab</span>
+          <a href="#diffusion">Diffusion</a>
+        </nav>
+        <span id="backend" class="mono">Connecting</span>
+        <span id="fps" class="mono" title="Chart frames rendered in the last second">0 FPS</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <div class="kicker">
+            Research Lab &nbsp; / &nbsp; R1 &nbsp; / &nbsp; <i>S. cerevisiae</i> CEN.PK113-7D
+          </div>
+          <h1>Glucose interruption</h1>
+        </div>
+        <label
+          >Model stage
+          <select id="stage" disabled>
+            <option value="m1">M1 · Carbon metabolism</option>
+            <option value="m2">M2 · Respiratory work</option>
+            <option value="m3" selected>M3 · Integrated response</option>
+            <option value="m5">M5 · Carbon-constrained</option>
+            <option value="m6">M6 · Adenylate turnover</option>
+            <option value="m7">M7 · ATP supply</option>
+            <option value="m8">M8 · First 10 seconds</option>
+            <option value="m9">M9 · Lower glycolysis</option>
+          </select>
+        </label>
+      </div>
+      <p class="intro">
+        Compare a 120 s feed interruption with a steady glucose supply and measured yeast responses.
+        <strong id="evidence">Illustrative model · Uncalibrated</strong>
+        <span id="constraints" hidden
+          >Only steady exchange and early carbon measurements constrain M5. Post-baseline ATP is
+          held out.</span
+        >
+        <span id="turnover-note" hidden
+          >M6 assumes RNA turnover and regulated ATP demand. No ATP fit.</span
+        >
+        <span id="supply-note" hidden
+          >M7 misses the measured ATP recovery. No ATP or redox fit.</span
+        >
+        <span id="onset-note" hidden>M8 misses the initial ATP drop. No ATP or redox fit.</span>
+        <span id="lower-note" hidden
+          >M9 misses the early PEP decline and ATP recovery. No ATP or redox fit.</span
+        >
+      </p>
+      <div id="failure" role="alert" hidden></div>
+      <section class="instrument" aria-label="Paired experiment">
+        <div class="graph">
+          <div class="topline">
+            <h2 id="metric">ATP</h2>
+            <span id="units">µmol/g dry mass</span>
+            <span id="status" role="status">Loading</span>
+          </div>
+          <div class="key">
+            <span class="line">Interrupted</span><span class="line control">Control</span
+            ><span class="measured">Observed mean</span>
+          </div>
+          <div id="plot" role="img" aria-label="ATP over time. Numeric values in the sample table.">
+            <svg id="axis" aria-hidden="true"></svg>
+            <canvas id="gpu" hidden aria-hidden="true"></canvas>
+            <svg id="traces" aria-hidden="true"></svg>
+            <output id="tooltip" hidden></output>
+          </div>
+          <div class="controls">
+            <button id="run" class="primary" disabled>Run</button>
+            <button id="step" disabled>Step 1 s</button>
+            <button id="reset" disabled>Restart</button>
+            <select id="speed" aria-label="Playback speed">
+              <option value="1">1×</option>
+              <option value="15">15×</option>
+              <option value="60" selected>60×</option>
+              <option value="180">180×</option>
+            </select>
+            <span class="elapsed"><strong id="time">0</strong> / 540 s</span>
+          </div>
+          <section id="supply" hidden aria-labelledby="supply-heading">
+            <h3 class="kicker small" id="supply-heading">
+              Interrupted · Supply before other ATP loads
+            </h3>
+            <dl>
+              <div>
+                <dt>Net ATP supply</dt>
+                <dd><b id="atp-rate">—</b> µmol/(g dry mass · s)</dd>
+              </div>
+              <div>
+                <dt>Free cytosolic Pi</dt>
+                <dd><b id="pi">—</b> µmol/g dry mass</dd>
+              </div>
+              <div>
+                <dt>Whole-cell NADH</dt>
+                <dd><b id="nadh">—</b> µmol/g dry mass</dd>
+              </div>
+            </dl>
+          </section>
+          <section id="onset" hidden aria-labelledby="onset-heading">
+            <div class="onset-top">
+              <h3 id="onset-heading">Paired sample · <span id="onset-time">0</span> s</h3>
+              <button id="to-ten" disabled>Run to 10 s</button>
+              <button id="review-ten" hidden>Show 10 s</button>
+            </div>
+            <p id="onset-context"></p>
+            <div id="paired-views" role="group" aria-label="Paired sample measurements" hidden>
+              <button id="lower-view" aria-pressed="true">Lower glycolysis</button>
+              <button id="onset-view" aria-pressed="false">ATP and glucose</button>
+            </div>
+            <table aria-labelledby="onset-heading">
+              <thead>
+                <tr>
+                  <th scope="col">µmol/g dry mass</th>
+                  <th scope="col">Interrupted</th>
+                  <th scope="col">Control</th>
+                </tr>
+              </thead>
+              <tbody id="onset-pools"></tbody>
+              <tbody id="onset-rates">
+                <tr id="rates-heading">
+                  <th scope="rowgroup" colspan="3">µmol/(g dry mass · s)</th>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+        <aside>
+          <h2>Readouts</h2>
+          <div class="kicker small">Select a trace</div>
+          <div class="tablehead"><span></span><span>Interrupted</span><span>Control</span></div>
+          <div id="channels"></div>
+          <div id="details">
+            <div><span>Glucose feed</span><b id="feed">—</b></div>
+            <div><span>Bath glucose</span><b id="glucose">—</b></div>
+            <div><span>Membrane Δψ</span><b id="potential">—</b></div>
+            <section id="turnover" hidden aria-labelledby="turnover-heading">
+              <h3 class="kicker small" id="turnover-heading">Interrupted · µmol/g dry mass</h3>
+              <div><span>RNA adenylate</span><b id="rna">—</b></div>
+              <div><span>Purine balance error</span><b id="purine-error">—</b></div>
+            </section>
+          </div>
+        </aside>
+        <div class="utility">
+          <span id="count" class="mono">0 paired samples</span>
+          <div>
+            <button id="save" disabled>Save checkpoint</button>
+            <button id="restore" disabled>Restore</button>
+            <button id="export" disabled>Export JSON</button>
+          </div>
+        </div>
+      </section>
+      <p id="message" aria-live="polite"></p>
+      <section id="cell-study" aria-labelledby="cell-heading">
+        <div class="kicker">Coupled cell · Experimental</div>
+        <h2 id="cell-heading">Can the bud finish dividing?</h2>
+        <p>Start with one yeast cell partway through DNA replication. Follow its carbon, ATP and
+          growth until separation or 540 s. This uncalibrated model misses the early ATP drop.
+          Division thresholds are assumptions. Survival is unknown.</p>
+        <div class="controls">
+          <select id="cell-model" aria-label="Cell model">
+            <option value="reference">Reference</option>
+            <option value="regulated">Regulated · 3D</option>
+          </select>
+          <select id="cell-arm" aria-label="Coupled cell conditions">
+            <option value="interruption">R1 glucose interruption</option>
+            <option value="control">Steady glucose</option>
+            <option value="starvation">Sustained scarcity</option>
+            <option value="refeed">Scarcity with refeeding at 120 s</option>
+          </select>
+          <button class="primary" id="cell-run">Simulate cell</button>
+          <button id="cell-export" hidden>Download report</button>
+          <span id="cell-status" role="status"></span>
+        </div>
+        <div id="cell-result" hidden>
+          <div class="topline">
+            <h3>ATP · µmol/g dry mass</h3>
+            <span id="cell-legend">Measured R1 means</span>
+          </div>
+          <svg id="cell-chart" role="img" aria-label="ATP over time, from zero to 540 seconds"></svg>
+          <label class="cell-time">Inspect sample
+            <input type="range" id="cell-time" min="0" step="1" aria-label="Cell sample"/>
+            <output id="cell-second" for="cell-time"></output>
+          </label>
+          <p id="cell-gates"></p>
+          <div id="cell-fields" hidden></div>
+          <p id="cell-population" hidden></p>
+          <dl id="cell-values"></dl>
+          <p id="cell-note"></p>
+          <details id="cell-lineage" hidden>
+            <summary>Three generations under steady feed</summary>
+            <p>This projection starts at the daughter’s birth. It holds the early growth and ATP capacities fixed. Times use hours since birth of the founding daughter. Each row ends in two births.</p>
+            <div class="lineage-table">
+              <table>
+                <thead><tr><th>Cell</th><th>Birth</th><th>Start</th><th>DNA copied</th><th>Division</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p id="lineage-result"></p>
+          </details>
+        </div>
+      </section>
+      <details>
+        <summary>Sample table &amp; methods</summary>
+        <p id="lower-method" hidden>
+          M9 builds on M8 with faster exchange through G06–G09 and stronger saturation of pyruvate
+          consumption and NADH oxidation. The table combines 2- and 3-phosphoglycerate (2PG + 3PG)
+          and reports phosphoenolpyruvate (PEP) separately. Phosphoglycerate kinase (PGK) is G07.
+          Compare pyruvate supply from pyruvate kinase (PYK, G10) with consumption through F01 and
+          T02. Compare NADH production through G06, T02, T05, T06 and T10 with oxidation through W01
+          and W02. These signed rates apply at the displayed second. Changes in amount depend on
+          the rates over the entire interval. Select ATP and glucose to see the other readouts.
+        </p>
+        <p id="onset-method" hidden>
+          M8 starts from M6 with reversible G6P binding, faster glucose 6-phosphate isomerase
+          exchange and a two-second phosphofructokinase response. The estimated bath follows
+          non-adapted cultures with no direct 10 s glucose measurement. Run to 10 s stops at the
+          exact paired sample. Resume continues to 540 s. Show 10 s reviews the stored pair while
+          the chart and other readouts stay live. Glucose uptake is the signed G00 flux. G6P and FBP
+          are cytosolic glucose 6-phosphate and fructose 1,6-bisphosphate. Free cytosolic inorganic
+          phosphate is unbuffered. Net ATP supply includes glycolytic payoff minus investment, TCA
+          cycle ATP and oxidative phosphorylation, before other ATP loads.
+        </p>
+        <p id="supply-method" hidden>
+          M7 combines glycolytic regulation, phosphate binding, reserve release and restricted TCA
+          pools. Net supply adds ATP from glycolytic payoff, the TCA cycle and oxidative
+          phosphorylation, then subtracts glycolytic investment. Other ATP loads affect the ATP pool
+          separately. The phosphate readout is free cytosolic inorganic phosphate. NADH is the
+          whole-cell amount.
+        </p>
+        <p>
+          Measured means use available matched ATP, ADP and AMP triples from non-adapted cultures in
+          <a href="https://doi.org/10.34894/LOOQ71">Minden et al., R1 data</a>. No interpolation is
+          applied to measured samples. Energy charge is dimensionless. Simulated amounts are
+          normalized to fixed dry mass.
+        </p>
+        <p>
+          Both runs use the same Rust CPU model. Simulated time advances independently of drawing.
+          Restore starts a new series at the saved boundary. Export the current series before
+          restoring or restarting to keep it.
+        </p>
+        <div class="scroll">
+          <table>
+            <caption id="caption">
+              ATP
+            </caption>
+            <thead>
+              <tr>
+                <th>Time (s)</th>
+                <th>Interrupted</th>
+                <th>Control</th>
+                <th>Observed</th>
+                <th>Replicates</th>
+              </tr>
+            </thead>
+            <tbody id="readings"></tbody>
+          </table>
+        </div>
+      </details>
+      <footer>
+        R1 · 540 s &nbsp; / &nbsp; Binary64 CPU · WebAssembly <span id="verification"></span>
+      </footer>
+    </main>
+    </template>
+    <template id="view-diffusion" data-title="A Cell Odyssey · Diffusion">
+      <link rel="stylesheet" href="./explorer.css" />
+      <link rel="stylesheet" href="./quality.css" />
+      <link rel="stylesheet" href="./diffusion.css" />
+      <link rel="stylesheet" href="./lab-nav.css" />
+    <header>
+      <a class="brand" href="#lab" aria-label="A Cell Odyssey Research Lab">
+        <img src="./cell-odyssey.svg" width="34" height="34" alt="" />A Cell Odyssey
+      </a>
+      <nav class="lab-nav" aria-label="Experiments">
+        <a href="#lab">Research Lab</a>
+        <span aria-current="page">Diffusion</span>
+      </nav>
+      <div class="links">
+        <button aria-label="About the models and controls" id="about">
+          <i data-icon="help"></i>
+        </button>
+      </div>
+    </header>
+    <!-- viewer:diffusion -->
+    <dialog id="about-models">
+      <form method="dialog">
+        <button aria-label="Close"><i data-icon="close"></i></button>
+      </form>
+      <h2>Tracer diffusion</h2>
+      <p>
+        <strong>Diffusion</strong> starts with free tracer already in the cell. The nucleus and
+        vacuole block its path. Free tracer can cross a patch of membrane, bind at sites A and B,
+        then detach or become a mobile product. Switch to Low substrate to reverse entry after a
+        pulse. Transport controls exchange, and Processing controls conversion.
+      </p>
+      <p>
+        Select a color to isolate it, then select it again to show all. The marks show where tracer
+        accumulates. Their motion illustrates local movement. The model tracks concentrations,
+        so you cannot follow individual molecules.
+        Site percentages show occupied binding capacity. The playback bar measures the fraction of
+        all intracellular tracer that is bound. Select a site to move the white probe and read its
+        concentration in the inspector.
+      </p>
+      <p>
+        Drag to orbit, pinch or scroll to zoom, and slide two fingers to pan. Double-click
+        or double-tap a structure to focus. Use Cutaway to move a plane through the cell.
+        Space toggles playback. This illustrative experiment runs independently of the
+        glucose study. Switching views restarts the experiment.
+      </p>
+      <details>
+        <summary>Runtime details</summary>
+        <pre id="diagnostics"></pre>
+      </details>
+    </dialog>
+    </template>
+  </body>
+</html>

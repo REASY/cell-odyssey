@@ -1,0 +1,7 @@
+# Check public signatures too, including large_types_passed_by_value.
+avoid-breaking-exported-api = false
+
+disallowed-methods = [
+    { path = "std::process::abort", reason = "Return a named failure so the host can preserve the evidence." },
+    { path = "std::process::exit", reason = "Return ExitCode from main after reporting the failure." },
+]

@@ -1,0 +1,6 @@
+/docs/science/InnerCosmos-scientific-discovery.pdf
+/target/
+/scripts/node_modules/
+/scripts/.venv/
+/scripts/__pycache__/
+/.idea/

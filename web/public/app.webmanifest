@@ -1,0 +1,15 @@
+{
+  "name": "A Cell Odyssey",
+  "short_name": "Cell Odyssey",
+  "description": "Explore a budding yeast cell and its molecular machinery in interactive 3D.",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070e18",
+  "theme_color": "#081119",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

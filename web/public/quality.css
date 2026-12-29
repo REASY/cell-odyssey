@@ -1,0 +1,130 @@
+#fps {
+  min-width: 7ch;
+  text-align: right;
+  font: 11px var(--mono);
+  color: var(--mint);
+  text-shadow: 0 1px 4px #020611;
+  user-select: none;
+}
+#quality {
+  font-size: 12px;
+  gap: 4px;
+  padding: 0 9px 0 12px;
+  border-radius: 10px;
+}
+#quality i svg {
+  width: 14px;
+}
+#quality[aria-expanded='true'] i {
+  transform: rotate(180deg);
+}
+#render-controls #quality-panel {
+  position: absolute;
+  bottom: 42px;
+  right: 0;
+  padding: 14px;
+  border-radius: 14px;
+  width: 255px;
+  font-size: 12px;
+  background: #0a1727f7;
+  box-shadow: 0 10px 32px #0007;
+  opacity: 1;
+}
+#quality-panel > div:first-child,
+#save-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#quality-panel output,
+#still-size {
+  font: 11px var(--mono);
+}
+#quality-panel output {
+  color: var(--mint);
+}
+#quality-panel [role='group'] {
+  display: flex;
+  margin: 10px 0 14px;
+  background: #030b14;
+  padding: 3px;
+  border-radius: 10px;
+}
+#quality-panel [role='group'] button {
+  flex: 1;
+  min-height: 34px;
+  border-radius: 8px;
+}
+#quality-panel #detail-description {
+  color: #c7d8e5;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#quality-panel .live-limit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 14px;
+  cursor: pointer;
+}
+#quality-panel #limit-resolution {
+  appearance: auto;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--mint);
+}
+#save-cell {
+  border-radius: 9px;
+  width: 100%;
+  background: var(--mint);
+  color: #062129;
+  font-weight: 650;
+  padding: 0 10px;
+  min-height: 36px;
+}
+#save-cell:hover {
+  background: #9cfbdd;
+}
+#capture-error {
+  margin-top: 10px;
+  color: #ffa997;
+  overflow-wrap: anywhere;
+}
+#exporting {
+  width: min(330px, 90vw);
+  color: #e9f8ff;
+}
+#exporting > div {
+  display: flex;
+  justify-content: space-between;
+}
+#export-count {
+  font: 14px var(--mono);
+  color: var(--mint);
+}
+#export-progress {
+  margin: 14px 0;
+  width: 100%;
+  accent-color: var(--mint);
+}
+#cancel-export {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #354857;
+  border-radius: 9px;
+}
+@media (pointer: coarse) {
+  button, a { touch-action: manipulation; }
+  #quality-panel [role='group'] button, #save-cell, #cancel-export { min-height: 42px; }
+  #quality-panel .live-limit { min-height: 36px; margin-block: 5px; }
+  #quality-panel #limit-resolution { width: 19px; height: 19px; }
+  #render-controls #quality-panel {
+    width: min(280px, 92vw);
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

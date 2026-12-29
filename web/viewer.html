@@ -1,0 +1,245 @@
+<main>
+  <div id="left">
+    <section id="stage" aria-label="Interactive 3D yeast cell">
+      <div id="view">
+        <canvas
+          id="cell"
+          tabindex="0"
+          aria-label="3D cell. Drag to orbit, pinch to zoom, drag two fingers to pan, double-tap to focus. Use arrow keys and plus or minus."
+        ></canvas>
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="tags"></div>
+        <!-- diffusion -->
+        <div id="tracer-sites" hidden>
+          <button data-probe="inlet"></button>
+          <button data-probe="near"></button>
+          <button data-probe="far"></button>
+        </div>
+        <!-- end -->
+      </div>
+      <!-- cell -->
+      <div class="title">
+        <h1>Budding yeast</h1>
+        <div><em>S. cerevisiae</em><span>·</span>CEN.PK113-7D</div>
+        <output id="cell-state" aria-live="off" hidden></output>
+      </div>
+      <!-- end -->
+      <!-- diffusion -->
+      <section id="tracer-guide" aria-label="Tracer diffusion" hidden>
+        <h1>Tracer diffusion</h1>
+        <div role="group" aria-label="Isolate a tracer. Select it again to show all.">
+          <button data-tracer="substrate" title="Isolate free substrate"><i></i>Free</button>
+          <span role="img" aria-label="Reversible binding">⇌</span>
+          <button data-tracer="bound" title="Isolate bound tracer"><i></i>Bound</button>
+          <span id="conversion" role="img" aria-label="Processing">→</span>
+          <button data-tracer="product" title="Isolate product"><i></i>Product</button>
+        </div>
+        <p id="tracer-context"></p>
+        <p id="tracer-story"></p>
+      </section>
+      <!-- end -->
+      <div class="toolset glass" aria-label="View controls">
+        <button id="labels" aria-label="Structure labels" aria-pressed="true" data-tip="Labels">
+          <i data-icon="tag"></i>
+        </button>
+        <button id="slice" aria-label="Cutaway" aria-pressed="false" data-tip="Cutaway">
+          <i data-icon="slice"></i>
+        </button>
+        <button
+          id="opacity"
+          aria-label="Transparency"
+          aria-pressed="false"
+          data-tip="Transparency"
+        >
+          <i data-icon="opacity"></i>
+        </button>
+        <button id="spin" aria-label="Auto rotate" aria-pressed="false" data-tip="Auto rotate">
+          <i data-icon="rotate"></i>
+        </button>
+        <hr />
+        <button id="plus" aria-label="Zoom in" data-tip="Zoom in">
+          <i data-icon="plus"></i>
+        </button>
+        <button id="minus" aria-label="Zoom out" data-tip="Zoom out">
+          <i data-icon="minus"></i>
+        </button>
+        <button id="home" aria-label="Reset view" data-tip="Reset view">
+          <i data-icon="home"></i>
+        </button>
+      </div>
+      <div id="settings" class="glass" hidden>
+        <label id="cutRow"
+          >Section depth
+          <input type="range" id="depth" min="-2.1" max="2.3" step=".02" value=".58"
+        /></label>
+        <label id="opacityRow"
+          >Wall opacity <input type="range" id="alpha" min="0" max="100" value="38"
+        /></label>
+      </div>
+      <!-- cell -->
+      <div id="lenses" class="glass">
+        <button
+          id="tour"
+          aria-label="Cell tour"
+          title="Take a guided camera tour"
+          aria-pressed="false"
+          disabled
+        >
+          <i data-icon="tour"></i><span>Tour</span>
+        </button>
+        <button
+          id="sem"
+          aria-label="Simulated SEM surface"
+          title="Simulated scanning electron microscope surface"
+          aria-pressed="false"
+        >
+          <i data-icon="sem"></i>SEM
+        </button>
+        <button
+          id="stain"
+          aria-label="Fluorescence"
+          title="Highlight selected structure"
+          aria-pressed="false"
+        >
+          <i data-icon="stain"></i><span>Fluorescence</span>
+        </button>
+      </div>
+      <div id="shot" hidden></div>
+      <span id="surface-caption" hidden>Simulated SEM</span>
+      <!-- end -->
+      <button
+        id="expand"
+        aria-label="Expand scene"
+        title="Expand scene"
+        class="glass"
+        aria-pressed="false"
+      >
+        <i data-icon="expand"></i>
+      </button>
+      <div class="status" id="loading" role="status">Preparing cell…</div>
+      <div class="status" id="error" role="alert" hidden></div>
+      <div id="scale"><span></span><b></b></div>
+      <div class="hints">
+        <i data-icon="mouse"></i>Drag to orbit<span>·</span>Scroll to zoom<span>·</span
+        ><b id="inspect-hint">Select to inspect</b>
+      </div>
+      <div id="render-controls">
+        <div id="engine">Starting</div>
+        <span id="fps" title="Scene frames rendered in the last second">0 FPS</span>
+      </div>
+    </section>
+    <section id="controls" class="glass" aria-label="Playback">
+      <div class="transport">
+        <button id="play" aria-label="Play" disabled><i data-icon="play"></i></button>
+        <button id="restart" aria-label="Restart simulation" title="Restart">
+          <i data-icon="reset"></i>
+        </button>
+        <button id="next" aria-label="Step forward" title="Step forward">
+          <i data-icon="step"></i>
+        </button>
+        <label class="speed"
+          ><select id="speed" aria-label="Playback speed"></select
+          ><i data-icon="down"></i
+        ></label>
+      </div>
+      <div id="clock">
+        <div class="timeline">
+          <span id="now">0 s</span><span id="event"></span><span id="end">540 s</span>
+        </div>
+        <!-- cell -->
+        <input type="range" min="0" max="540" value="0" id="seek" aria-label="Time" />
+        <!-- end -->
+        <progress value="0" max="1" id="progress" hidden></progress>
+      </div>
+      <label class="scenario">
+        <i data-icon="flask"></i
+        ><select id="scenario" aria-label="Condition"></select
+        ><i data-icon="down"></i>
+      </label>
+    </section>
+  </div>
+  <button id="dismiss-sheet" aria-label="Close inspector" tabindex="-1"></button>
+  <aside id="inspector" class="glass" aria-label="Cell inspector">
+    <button id="sheet-handle" aria-label="Close inspector or drag to resize"></button>
+    <section id="info">
+      <div class="section-heading">
+        Inspector<button id="focus" title="Focus on selection" aria-label="Focus on selection">
+          <i data-icon="target"></i>
+        </button>
+      </div>
+      <h2 id="chosen"></h2>
+      <p id="purpose"></p>
+      <div id="metrics"></div>
+      <!-- cell -->
+      <div id="cell-options" class="inspector-options" hidden>
+        <select id="lineage" aria-label="Cell in lineage" hidden></select>
+        <select id="chemistry" aria-label="Spatial chemistry">
+          <option value="anatomy">Anatomy</option>
+          <option value="glucose">Glucose · 3 × 3 × 3</option>
+          <option value="oxygen">Oxygen · 3 × 3 × 3</option>
+        </select>
+        <div id="field-range" hidden></div>
+      </div>
+      <button id="activity">Explore reactions <i data-icon="arrow"></i></button>
+      <!-- end -->
+      <!-- diffusion -->
+      <select id="channel" class="field-select" aria-label="Concentration field">
+        <option value="mixed">All tracers</option>
+        <option value="substrate">Free tracer only</option>
+        <option value="bound">Bound tracer only</option>
+        <option value="product">Product only</option>
+      </select>
+      <div id="field-options">
+        <label><input id="transport" type="checkbox" checked />Transport</label>
+        <label><input id="processing" type="checkbox" checked />Processing</label>
+      </div>
+      <!-- end -->
+    </section>
+    <section id="layers">
+      <div class="section-heading">Structures<button id="show-all">Show all</button></div>
+      <div id="structures"></div>
+    </section>
+    <!-- diffusion -->
+    <section id="probe-panel" class="inspector-options">
+      <div class="section-heading">Local concentrations</div>
+      <select id="probe" class="field-select" aria-label="Sample location">
+        <option value="inlet">Membrane inlet</option>
+        <option value="near">Site A · near the inlet</option>
+        <option value="far">Site B · far from the inlet</option>
+        <option value="distal">Distal cytosol</option>
+      </select>
+      <div id="probe-values"></div>
+    </section>
+    <!-- end -->
+    <!-- cell -->
+    <section id="reaction-panel" hidden>
+      <div id="reaction-data">
+        <button id="back">← Inspector</button>
+        <div class="section-heading" id="r-info"></div>
+        <h2 id="r-name"></h2>
+        <p id="equation"></p>
+        <div id="r-rate"><b id="net"></b> <span id="rate-unit">µmol/(g·s)</span> <span id="direction"></span></div>
+        <p>Mint shows what is consumed, gold what is produced. Locations are illustrative.</p>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search reactions or molecules"
+          aria-label="Search reactions"
+        />
+        <div class="section-heading">Reactions <span id="result-count"></span></div>
+      </div>
+      <div id="rates"></div>
+    </section>
+    <!-- end -->
+    <button id="evidence"><i data-icon="info"></i><span>Illustrative model</span></button>
+  </aside>
+  <button
+    id="drawer"
+    aria-controls="inspector"
+    class="glass"
+    aria-label="Toggle inspector"
+    aria-expanded="false"
+  >
+    <i data-icon="layers"></i>
+  </button>
+</main>

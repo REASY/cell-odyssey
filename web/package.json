@@ -1,0 +1,26 @@
+{
+  "name": "cell-odyssey",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
+    "bindings": "node bindings.mjs",
+    "build": "npm run bindings && npm run check && node build.mjs",
+    "release": "npm run build -- --release",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
+    "test": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "three": "0.188.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/three": "0.188.0",
+    "@webgpu/types": "0.1.74",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022", "WebWorker"] },
+  "include": ["src/worker.ts", "src/cell.worker.ts", "src/space/metabolism.worker.ts", "src/space/field.worker.ts"]
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A Cell Odyssey · Molecular Cinema</title>
+    <meta name="theme-color" content="#041521" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <script defer src="./install.js"></script>
+    <link rel="stylesheet" href="./cinema.css" />
+    <link rel="stylesheet" href="./quality.css" />
+    <script type="module" src="./cinema.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="film"
+      tabindex="0"
+      aria-label="Molecular illustration. Drag to orbit, scroll or pinch to zoom. Space pauses playback."
+    ></canvas>
+    <div id="scene-labels" hidden></div>
+    <header>
+      <a class="brand" href="./#home" aria-label="A Cell Odyssey home">
+        <img src="./cell-odyssey.svg" width="34" height="34" alt="" />A Cell Odyssey
+      </a>
+      <nav aria-label="Molecular scenes">
+        <button id="previous-scene" aria-label="Previous scene"><i data-icon="back"></i></button>
+        <div id="chapters">
+          <button data-scene="transport" aria-pressed="true">
+            <i data-icon="vesicles"></i>Transport
+          </button>
+          <button data-scene="synthesis" aria-pressed="false">
+            <i data-icon="mitochondria"></i>ATP synthesis
+          </button>
+          <button data-scene="translation" aria-pressed="false">
+            <i data-icon="ribosomes"></i>Translation
+          </button>
+          <button data-scene="replication" aria-pressed="false">
+            <i data-icon="duplex"></i>DNA unwinding
+          </button>
+          <button data-scene="pump" aria-pressed="false">
+            <i data-icon="pump"></i>Proton pump
+          </button>
+          <button data-scene="proteasome" aria-pressed="false">
+            <i data-icon="proteasome"></i>Proteasome
+          </button>
+          <button data-scene="fusion" aria-pressed="false"><i data-icon="fusion"></i>Fusion</button>
+        </div>
+        <button id="next-scene" aria-label="Next scene"><i data-icon="back"></i></button>
+      </nav>
+      <a class="back" href="./#explorer"><i data-icon="back"></i>Cell explorer</a>
+    </header>
+    <main aria-live="polite">
+      <div class="chapter"><span id="number"></span><span id="location"></span></div>
+      <h1></h1>
+      <p id="caption"></p>
+      <div class="motion-controls">
+        <select
+          id="motion-model"
+          aria-label="Drive molecular motion"
+          title="25 simulated seconds per film second at 1×. Motion follows the process selected above."
+        >
+          <option value="">Illustration</option>
+          <option value="control">Steady feed</option>
+          <option value="interruption">Interruption</option>
+          <option value="starvation">Scarcity</option>
+          <option value="refeed">Refeeding</option>
+        </select>
+        <span id="motion-value" aria-live="off"></span>
+      </div>
+    </main>
+    <aside aria-label="Camera controls">
+      <button
+        id="labels"
+        aria-label="Structure labels"
+        aria-pressed="false"
+        title="Structure labels"
+      >
+        <i data-icon="tag"></i>
+      </button>
+      <button
+        id="backbone"
+        aria-label="Protein backbone"
+        title="Protein backbone"
+        aria-pressed="false"
+        hidden
+      >
+        <i data-icon="backbone"></i>
+      </button>
+      <button id="notes" aria-label="Scene notes and sources" title="Scene notes and sources">
+        <i data-icon="info"></i>
+      </button>
+      <button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+      <button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+      <button id="home" aria-label="Reset camera" title="Reset camera (Home)">
+        <i data-icon="home"></i>
+      </button>
+    </aside>
+    <footer>
+      <div class="transport">
+        <button id="play" aria-label="Play"></button>
+        <button id="restart" aria-label="Restart scene" title="Restart scene">
+          <i data-icon="reset"></i>
+        </button>
+        <span id="time"></span>
+        <input
+          type="range"
+          id="seek"
+          min="0"
+          max="12000"
+          value="0"
+          step="1"
+          aria-label="Animation time in milliseconds"
+        />
+        <span class="duration">0:12</span>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+        <div id="render-controls"></div>
+        <button id="save" disabled aria-label="Save frame as PNG" title="Save frame as PNG">
+          <i data-icon="save"></i>
+        </button>
+        <button id="clean" aria-label="Hide controls" title="Hide controls (H)">
+          <i data-icon="expand"></i>
+        </button>
+      </div>
+      <div class="meta">
+        <span
+          ><span class="series">Molecular cinema <b>·</b> </span
+          ><span id="motion-mode">Illustrative animation</span></span
+        >
+        <span class="hint">Drag to orbit <b>·</b> Scroll to zoom</span>
+        <span class="stats">
+          <span id="engine"></span>
+          <span id="fps" title="Scene frames rendered in the last second">0 FPS</span>
+        </span>
+      </div>
+    </footer>
+    <button id="show" aria-label="Show controls" title="Show controls (Esc)">
+      <i data-icon="expand"></i>
+    </button>
+    <div id="loading" role="status">Preparing molecular scene…</div>
+    <div id="error" role="alert" hidden></div>
+    <dialog id="scene-notes" aria-labelledby="notes-title">
+      <form method="dialog">
+        <button aria-label="Close notes"><i data-icon="close"></i></button>
+      </form>
+      <h2 id="notes-title"></h2>
+      <p id="structure-note"></p>
+      <h3>How the model drives motion</h3>
+      <p id="motion-note"></p>
+      <div class="sources"></div>
+    </dialog>
+  </body>
+</html>

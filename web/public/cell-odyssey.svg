@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <defs>
+    <linearGradient id="membrane" x1="12" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bcfff2"/>
+      <stop offset=".55" stop-color="#5bf1cf"/>
+      <stop offset="1" stop-color="#43bfe7"/>
+    </linearGradient>
+    <radialGradient id="nucleus" cx=".32" cy=".25" r=".78">
+      <stop stop-color="#edfffd"/>
+      <stop offset=".54" stop-color="#71ffe0"/>
+      <stop offset="1" stop-color="#29baca"/>
+    </radialGradient>
+  </defs>
+  <path d="M41.9 22.3A18 18 0 1 1 29.1 6.75" stroke="url(#membrane)" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="24" cy="24" rx="24" ry="8.7" transform="rotate(-28 24 24)" stroke="#93eada" stroke-width="1.6"/>
+  <circle cx="24" cy="24" r="6" fill="url(#nucleus)"/>
+  <circle cx="37" cy="10" r="4.3" fill="#c9fff3"/>
+</svg>

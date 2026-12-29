@@ -1,0 +1,317 @@
+/* Page furniture */
+@page {
+  size: A4;
+  margin: 18mm 17mm;
+
+  @top-left {
+    content: "INNERCOSMOS    /    SCIENTIFIC DISCOVERY";
+    font: 700 8pt Lato;
+    letter-spacing: 1.7px;
+    color: #16596a;
+  }
+
+  @top-right {
+    content: "28 DEC 2026     ·     REV 0.4";
+    font: 700 8pt Lato;
+    letter-spacing: 1px;
+    color: #49647b;
+  }
+
+  @bottom-left {
+    content: "VEGETATIVE YEAST     /     CEN.PK113-7D";
+    font: 700 7pt Lato;
+    letter-spacing: 1.7px;
+    color: #526881;
+  }
+
+  @bottom-right {
+    content: counter(page) "     /     " counter(pages);
+    font: 700 9pt Lato;
+    color: #326372;
+  }
+}
+
+@page:first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+body {
+  margin: 0;
+  color: #1f3445;
+  font: 10.6pt/1.39 Lato, "Noto Sans", Arial, sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+section {
+  break-before: page;
+  border-top: 2px solid #197a78;
+}
+
+section:first-child {
+  border-top-width: 6px;
+}
+
+/* Headings and body text */
+h1, h2, h3 {
+  color: #123952;
+  line-height: 1.13;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+h1 {
+  margin: 12pt 0;
+  font-size: 23pt;
+  letter-spacing: -0.45pt;
+}
+
+h1 b {
+  display: inline-block;
+  min-width: 21pt;
+  margin-right: 12pt;
+  color: #11827a;
+  border-right: 1px solid #7fb8b6;
+  padding-right: 9pt;
+}
+
+h2 {
+  font-size: 15pt;
+  margin: 15pt 0 6pt;
+}
+
+h3 {
+  font-size: 12.3pt;
+  margin: 11pt 0 5pt;
+  color: #235769;
+}
+
+strong {
+  font-weight: 700;
+  color: #123951;
+}
+
+a {
+  color: #006c70;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+p, ul, ol, li {
+  orphans: 2;
+  widows: 2;
+}
+
+p, ul, ol { margin: 5.5pt 0 8pt; }
+ul, ol { padding-left: 16pt; }
+li { margin-bottom: 4pt; }
+
+li::marker {
+  color: #12837c;
+  font-weight: bold;
+}
+
+/* Tables, diagrams and equations */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 9.65pt;
+  line-height: 1.29;
+  margin: 10pt 0;
+}
+
+tr { break-inside: avoid; }
+tr:nth-child(even) { background: #f0f6f7; }
+
+th, td {
+  padding: 5.4pt 6pt;
+  border-bottom: 0.65pt solid #c9d7dd;
+  vertical-align: top;
+  text-align: left;
+}
+
+th {
+  background: #163f56;
+  color: #fff;
+  letter-spacing: 0.15pt;
+}
+
+td:first-child {
+  color: #1c495e;
+  font-weight: 600;
+}
+
+img {
+  width: 100%;
+  display: block;
+  margin: 8pt 0;
+}
+
+.katex { font-size: 1.05em; }
+
+.katex-display {
+  padding: 3pt 0;
+  background: #f0f6f7;
+  break-inside: avoid;
+  margin: 6pt 0;
+  font-size: 1.1em;
+}
+
+/* Cover and contents */
+.kicker {
+  color: #146c71;
+  font-weight: bold;
+  font-size: 11pt;
+  letter-spacing: 2px;
+  padding-top: 28mm;
+}
+
+.p00 h1 {
+  font-size: 57pt;
+  margin-top: 7mm;
+  margin-bottom: 0;
+  color: #133d54;
+  letter-spacing: -1pt;
+}
+
+.p00 h1 + p {
+  font-size: 13pt;
+  color: #49697b;
+  margin: 4mm 0 14mm;
+}
+
+.p00 h2 {
+  font-size: 20pt;
+  margin-top: 14pt;
+}
+
+.p00 p {
+  font-size: 11.7pt;
+  line-height: 1.5;
+}
+
+.p00 th, .p00 td {
+  vertical-align: middle;
+  padding: 3.2pt 5pt;
+  font-size: 10.3pt;
+}
+
+.p00 td:first-child { width: 36%; }
+.p00 td:last-child, .p00 th:last-child { text-align: right; }
+
+.p00 td:last-child {
+  font-weight: bold;
+  color: #137375;
+}
+
+/* Chapter-specific typesetting */
+.p02 td:first-child,
+.p06 td:first-child,
+.p07 td:first-child,
+.p08 td:first-child,
+.p10 td:first-child,
+.p11 td:first-child {
+  width: 21%;
+}
+
+.p01 td, .p01 th {
+  font-size: 10pt;
+  padding: 6pt;
+}
+
+.p03 {
+  font-size: 10.7pt;
+  line-height: 1.43;
+}
+
+.p03 h2 {
+  padding-top: 6pt;
+  border-top: 1px solid #b9d5da;
+}
+
+.p03 li { margin-bottom: 5pt; }
+
+.p03 p em:first-child {
+  color: #176c70;
+  font-weight: bold;
+}
+
+.p04 td:first-child { width: 19%; }
+.p04 td, .p04 th, .p10 td, .p10 th { padding: 5pt; }
+
+.p04 ol {
+  font-size: 10.2pt;
+  line-height: 1.32;
+}
+
+.p05, .p09 { line-height: 1.34; }
+.p05 h2 { font-size: 14.5pt; }
+.p05 p { margin: 5pt 0 6pt; }
+
+.p05 td, .p05 th {
+  padding: 4.3pt 5pt;
+  font-size: 9.45pt;
+}
+
+.p06 h1, .p09 h1 { font-size: 22pt; }
+
+.p07 { line-height: 1.32; }
+.p07 h1 { font-size: 20.5pt; }
+.p07 h2 { font-size: 14.2pt; }
+.p07 h3 { margin: 8pt 0 3pt; }
+.p07 p { margin: 4pt 0 7pt; }
+.p07 td, .p07 th { padding: 4.5pt 5pt; }
+.p07 table:first-of-type td { padding: 4pt 5pt; }
+.p07 table:first-of-type td:first-child { width: 9%; }
+.p07 table:first-of-type td:nth-child(2) { width: 29%; }
+
+.p09 li { break-inside: avoid; }
+.p09 td { padding: 5pt 6pt; }
+
+.p10 td, .p10 th { font-size: 9.5pt; }
+
+.p11 { font-size: 11pt; }
+
+.p11 td, .p11 th {
+  padding: 7pt 5pt;
+  font-size: 10.4pt;
+}
+
+/* Keep these breaks aligned with the report's chapter and taxonomy IDs. */
+.new,
+#a03, #a05, #a08, #a11, #a14,
+.p04 h2:nth-of-type(2),
+.p09 li:nth-child(5),
+.p10 h2:nth-of-type(2) {
+  break-before: page;
+}
+
+.p10 h2.new { break-before: auto; }
+
+/* Preserve the examples and their tables in the metabolic specification. */
+.p14 td, .p14 th { padding: 4pt 5pt; }
+.p14 table:first-of-type td { padding: 3.1pt 5pt; }
+
+.p12 h2:nth-of-type(5),
+.p14 h2:nth-of-type(2),
+.p14 h2:nth-of-type(3),
+.p14 h2:nth-of-type(4),
+.p14 h2:nth-of-type(6),
+.p14 h2:nth-of-type(7),
+.p14 h2:nth-of-type(8),
+.p15 h2:nth-of-type(5),
+.p16 h2:nth-of-type(5),
+.p17 h2:nth-of-type(4),
+.p18 h2:nth-of-type(2) {
+  break-before: page;
+}
+
+/* Keep each engineering decision with its tests. */
+.p19 h2:not(:first-of-type), .p20 h2:not(:first-of-type),
+.p21 h2:not(:first-of-type) { break-before: page; }
+.p19, .p20, .p21 { line-height: 1.34; }
+.p19 td, .p19 th, .p20 td, .p20 th, .p21 td, .p21 th { padding: 4.5pt 5pt; }
+.p19 td:first-child { width: 22%; }
+.p19 code, .p20 code, .p21 code { font-size: 0.9em; }
+.p20 td:first-child { width: 25%; }

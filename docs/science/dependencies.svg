@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="685" viewBox="0 0 1000 685" role="img" aria-labelledby="dt dd">
+<title id="dt">InnerCosmos subsystem dependencies</title><desc id="dd">Selected directed and reciprocal exchanges across fifteen yeast systems. The accompanying table lists dependencies and conserved quantities.</desc>
+<defs><marker id="hd" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="#295870"/></marker></defs>
+<g font-family="Lato,Arial,sans-serif" fill="#123247" text-anchor="middle"><rect width="100%" height="100%" fill="#ffffff"/>
+<g transform="translate(137 45)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#E2F1F3" stroke="#95BCC6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A01</text><text y="16" font-weight="bold" font-size="18">Environment</text></g>
+<g transform="translate(500 45)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#E2F1F3" stroke="#95BCC6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A03</text><text y="16" font-weight="bold" font-size="18">Membranes &amp; ions</text></g>
+<g transform="translate(863 45)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#E2F1F3" stroke="#95BCC6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A02</text><text y="16" font-weight="bold" font-size="18">Geometry &amp; wall</text></g>
+<g transform="translate(137 193)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#DDF4E7" stroke="#8ABFAD"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A04</text><text y="16" font-weight="bold" font-size="18">Carbon metabolism</text></g>
+<g transform="translate(500 193)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#DDF4E7" stroke="#8ABFAD"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A05</text><text y="16" font-weight="bold" font-size="18">Mitochondria</text></g>
+<g transform="translate(863 193)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#DDF4E7" stroke="#8ABFAD"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A07</text><text y="16" font-weight="bold" font-size="18">Redox &amp; cofactors</text></g>
+<g transform="translate(137 341)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#DDF4E7" stroke="#8ABFAD"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A06</text><text y="16" font-weight="bold" font-size="18">Biosynthesis</text></g>
+<g transform="translate(500 341)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#EAE8F8" stroke="#B3ABD6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A10</text><text y="16" font-weight="bold" font-size="18">Gene expression</text></g>
+<g transform="translate(863 341)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#EAE8F8" stroke="#B3ABD6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A08</text><text y="16" font-weight="bold" font-size="18">Signalling</text></g>
+<g transform="translate(137 489)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#FBF0D9" stroke="#E1B978"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A12</text><text y="16" font-weight="bold" font-size="18">Traffic &amp; recycling</text></g>
+<g transform="translate(500 489)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#FBF0D9" stroke="#E1B978"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A11</text><text y="16" font-weight="bold" font-size="18">Protein quality</text></g>
+<g transform="translate(863 489)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#FBF0D9" stroke="#E1B978"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A15</text><text y="16" font-weight="bold" font-size="18">Damage &amp; fate</text></g>
+<g transform="translate(137 637)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#E2F1F3" stroke="#95BCC6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A13</text><text y="16" font-weight="bold" font-size="18">Polarity &amp; forces</text></g>
+<g transform="translate(500 637)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#EAE8F8" stroke="#B3ABD6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A14</text><text y="16" font-weight="bold" font-size="18">Growth &amp; division</text></g>
+<g transform="translate(863 637)">
+<rect x="-124" y="-31" width="248" height="62" rx="10" fill="#EAE8F8" stroke="#B3ABD6"/>
+<text y="-7" font-size="13" font-weight="bold" letter-spacing="2" fill="#415673">A09</text><text y="16" font-weight="bold" font-size="18">Genome</text></g>
+<path d="M265 45 L372 45" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="318.5" y="35" fill="#284D64">solutes</text>
+<path d="M628 45 L735 45" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="681.5" y="35" fill="#284D64">turgor</text>
+<path d="M137 80 L137 158" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="149" y="124" fill="#284D64">substrate / waste</text>
+<path d="M500 158 L500 80" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="512" y="124" fill="#284D64">ATP / ADP</text>
+<path d="M265 193 L372 193" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="318.5" y="183" fill="#284D64">carbon</text>
+<path d="M628 193 L735 193" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="681.5" y="183" fill="#284D64">electrons</text>
+<path d="M137 228 L137 306" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" />
+<text font-size="15" text-anchor="start" x="149" y="272" fill="#284D64">precursors</text>
+<path d="M500 228 L500 306" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="512" y="272" fill="#284D64">ATP / proteins</text>
+<path d="M863 228 L863 306" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" />
+<text font-size="15" text-anchor="start" x="875" y="272" fill="#284D64">redox state</text>
+<path d="M265 341 L372 341" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" />
+<text font-size="15" text-anchor="middle" x="318.5" y="331" fill="#284D64">monomers</text>
+<path d="M735 341 L628 341" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="681.5" y="331" fill="#284D64">regulation</text>
+<path d="M137 376 L137 454" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="149" y="420" fill="#284D64">lipids / salvage</text>
+<path d="M500 376 L500 454" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" />
+<text font-size="15" text-anchor="start" x="512" y="420" fill="#284D64">folding load</text>
+<path d="M863 376 L863 454" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="875" y="420" fill="#284D64">stress response</text>
+<path d="M372 489 L265 489" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="318.5" y="479" fill="#284D64">cargo</text>
+<path d="M628 489 L735 489" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="681.5" y="479" fill="#284D64">repair</text>
+<path d="M137 524 L137 602" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="149" y="568" fill="#284D64">delivery / tracks</text>
+<path d="M500 602 L500 524" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="512" y="568" fill="#284D64">cycle regulators</text>
+<path d="M863 524 L863 602" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="start" x="875" y="568" fill="#284D64">lesions</text>
+<path d="M265 637 L372 637" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="318.5" y="627" fill="#284D64">bud growth</text>
+<path d="M735 637 L628 637" stroke="#295870" stroke-width="1.9" marker-end="url(#hd)" marker-start="url(#hd)"/>
+<text font-size="15" text-anchor="middle" x="681.5" y="627" fill="#284D64">checkpoint</text>
+</g></svg>

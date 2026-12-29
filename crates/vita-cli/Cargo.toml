@@ -1,0 +1,15 @@
+[package]
+name = "vita-cli"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+vita-engine.workspace = true
+
+[lints]
+workspace = true
