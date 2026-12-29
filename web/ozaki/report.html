@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozaki II · WebGPU measurements</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:36px 22px 72px;background:#08121e;color:#f1f7ff;font:16px/1.55 system-ui,sans-serif;max-width:1010px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.045em;margin:14px 0}
+h2{margin-top:32px;letter-spacing:-.02em}
+header,p{color:#b9cdda;max-width:83ch}
+header{font-size:13px;letter-spacing:.14em;font-weight:680;color:#55e3c5}
+strong{color:#eaf5ff}
+svg{display:block;width:100%;min-width:720px}
+.scroll{overflow:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}
+label{display:grid;font-size:13px;gap:5px;color:#b9cdda}
+select{font:inherit;font-size:15px;color:#edf5ff;border:1px solid #466076;border-radius:6px;padding:9px 13px;background:#142131;max-width:100%}
+table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:10px 11px;border-bottom:1px solid #233649}
+th{color:#bfd4e8;font-weight:550}
+td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:650}
+td:last-child{color:#ffaa75}
+tr.pass td:last-child,tr.pass td:nth-child(4){color:#55e3c5}
+tr:hover{background:#172736}
+p{margin:12px 0 20px}
+small{color:#a7c1d6}
+</style>
+<header>A CELL ODYSSEY &nbsp; / &nbsp; NUMERICAL EXPERIMENTS</header>
+<h1>High-accuracy matrix products<br>in WebGPU</h1>
+<p>Sixteen integer products reconstruct one binary64 result. The two GPUs beat a single Rust/Wasm SIMD thread on large dense matrices. On the cell model’s small reaction matrix, CPU execution took a fraction of the time.</p>
+<div class="scroll"><!--figure--></div>
+<small>The chart shows the primary packed run with no rendering. Whole-operation timings include conversion, dispatch, copies, readback and an output check.</small>
+<h2>Explore the measurements</h2>
+<nav>
+<label>Adapter<select id="adapter"><option value="nvidia">NVIDIA RTX 4090</option><option value="amd">AMD RDNA 2 integrated</option></select></label>
+<label>Experiment<select id="experiment">
+<option value="">Packed · primary</option>
+<option value="scalar">Scalar · primary</option>
+<option value="-large">Packed · extended sizes</option>
+<option value="-confirm">Packed · reverse order, no rendering</option>
+<option value="-render">Packed · with Live cell</option>
+<option value="-reverse">Packed · Live cell, reverse order</option>
+</select></label>
+<label>Minimum speedup<select id="threshold"><option value="1">1×</option><option selected value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+</nav>
+<p id="verdict" aria-live="polite"></p>
+<div class="scroll">
+<table>
+<thead><tr><th>M × K × N</th><th>CPU ms</th><th>GPU ms</th><th>Speedup</th><th>CPU p95</th><th>GPU p95</th><th>MiB</th><th>Meets both</th></tr></thead>
+<tbody id="timings"></tbody>
+</table>
+</div>
+<p>Speedup is the median of 30 paired CPU/GPU ratios. A row passes only when speedup reaches the selected threshold and GPU p95 latency is at most CPU p95 latency. The median can look good even when slow runs miss this second test. MiB counts explicit WebGPU buffers.</p>
+<p id="environment"></p>
+<h2>When does conversion change the answer?</h2>
+<p>The independent BigInt check separated the mathematical product of the original inputs from the product after scaling. On all fixtures, both GPU paths matched the rounded product of the scaled integers bit for bit. The input-loss flag records a discarded bit even when cancellation or rounding hides its effect.</p>
+<div class="scroll"><table>
+<thead><tr><th>Fixture</th><th>Outputs</th><th>Lost input bits?</th><th>Changed outputs</th><th>Max absolute error</th></tr></thead>
+<tbody id="accuracy"></tbody>
+</table></div>
+<p>Errors are against the once-rounded original product. Absolute errors across different scales are not comparable. All timed matrices passed the input check. The reference timing is single-threaded WebAssembly on a Ryzen 9 9950X. These are dense kernel measurements on one Linux workstation, including an independent render load for the Live cell runs.</p>
+<script>
+const records=/*records*/{};
+const byId=id=>document.getElementById(id);
+function row(table,fields,pass){
+  const tr=table.insertRow();
+  if(pass)tr.className="pass";
+  for(const value of fields)tr.insertCell().textContent=value;
+}
+function update(){
+  const variant=byId('experiment').value, scalar=variant==='scalar';
+  const run=records[byId('adapter').value+(scalar?'':variant)];
+  const trials=run.variants[Number(scalar)].measurements;
+  const threshold=Number(byId('threshold').value);
+  const list=byId('timings');
+  list.replaceChildren();
+  let minimum=Infinity;
+  for(const trial of trials){
+    const {shape,summary:s}=trial;
+    const pass=s.speed>=threshold&&s.p95gpu<=s.p95cpu;
+    const square=shape.every(n=>n===shape[0]);
+    if(pass&&square)minimum=Math.min(minimum,shape[0]);
+    row(list,[shape.join(' × ')+(trial.reaction?' · R1':''),s.cpu.toFixed(3),s.gpu.toFixed(3),s.speed.toFixed(3)+'×',s.p95cpu.toFixed(3),s.p95gpu.toFixed(3),(trial.deviceBufferBytes/1048576).toFixed(1),pass?'Yes':'No'],pass);
+  }
+  byId('verdict').textContent=minimum===Infinity?'No tested square size met both criteria.':'The smallest passing square matrix in this run had order '+minimum+'.';
+  if(run.vendor==='amd'&&variant==='-large')byId('verdict').textContent+=' In this session the CPU slowed down at orders 320–768, inflating the ratios. Compare the primary and reverse runs.';
+  byId('environment').textContent='Chrome '+run.browser+' · '+run.architecture+' · '+(run.timing?'GPU timestamps enabled':'GPU timestamps disabled')+(run.render?' · Live cell at High, '+run.render.before.size.join(' × ')+' pixels':' · no concurrent rendering');
+}
+for(const trial of records.nvidia.variants[0].validation)row(byId('accuracy'),[trial.id,trial.outputs,trial.truncated?'Yes':'No',trial.lost,trial.maxError===0?'0':trial.maxError.toExponential(4)],!trial.lost);
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',update));
+update();
+</script>
+</html>

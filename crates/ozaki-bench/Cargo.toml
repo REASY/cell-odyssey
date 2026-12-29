@@ -1,0 +1,17 @@
+[package]
+name = "ozaki-bench"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+thiserror.workspace = true
+wasm-bindgen = "=0.2.131"
+
+[lints]
+workspace = true

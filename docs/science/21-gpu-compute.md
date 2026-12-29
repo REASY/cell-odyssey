@@ -71,7 +71,9 @@ The [evaluation](https://arxiv.org/html/2609.37693#S6) covers square orders 8,19
 
 **Browser implications.** Where supported, WGSL's [packed integer dot product](https://www.w3.org/TR/WGSL/#dot4I8Packed-builtin) multiplies two groups of four signed bytes and sums into an integer. That is a possible building block for an INT8 experiment [A]. It gives no guarantee of Tensor Core throughput. Carry original binary64 values through conversion in Rust or as exact bit patterns. Uploading rounded `f32` values first would discard information before the method starts.
 
-**Research decision [A].** Revisit this method for large dense products if they dominate measured cost. Record input exponent spans, verify accumulator exactness, test cancellation and count conversion and reconstruction time. The sparse [119 by 102 R1 matrix](14-reactions.md) and a local diffusion stencil offer different workloads. InnerCosmos speedup remains unmeasured.
+**Local experiment [M].** The [standalone Ozaki II experiment](../ozaki/README.md) implements 16 signed-byte channels, integer reconstruction and binary64 rounding in WebGPU. With no competing rendering, the first tested square orders meeting the §21.7 speed and latency targets in the primary run were 384 on an RTX 4090 and 512 on an integrated AMD RDNA 2 GPU. The dense product with the [119 by 102 R1 matrix](14-reactions.md) and one synthetic vector took over 2 ms on either GPU and roughly 0.035 ms on one Rust/Wasm SIMD thread. These measurements cover matrix products only.
+
+**Research decision [A].** Keep the sparse R1 computation on the CPU. Consider this method if large dense products dominate measured cost, the input conversion preserves significant bits and the whole experiment passes §21.7. A local diffusion stencil is a different workload. InnerCosmos speedup remains unmeasured.
 
 ## 21.5 A repeatable diffusion check
 
@@ -139,4 +141,4 @@ Inject [device loss](https://www.w3.org/TR/webgpu/#dom-gpudevice-lost), [validat
 
 ### When acceleration earns its cost
 
-Compare 30 paired warm runs [A] against the same Rust/Wasm CPU workload, alternating order. For each pair divide the CPU time by the GPU time to reach the same accepted stop. Report cold starts separately. Include packing, transfers, dispatch, waiting, validation, checkpoints and scientific output. Test headless and with rendering active. Record peak memory, median speedup and 95th percentile latency. A provisional gate [A] requires median paired end-to-end speedup of at least 1.25× with no increase in 95th percentile latency. No workload has passed these gates.
+Compare 30 paired warm runs [A] against the same Rust/Wasm CPU workload, alternating order. For each pair divide the CPU time by the GPU time to reach the same accepted stop. Report cold starts separately. Include packing, transfers, dispatch, waiting, validation, checkpoints and scientific output. Test headless and with rendering active. Record peak memory, median speedup and 95th percentile latency. A provisional gate [A] requires median paired end-to-end speedup of at least 1.25× with no increase in 95th percentile latency. No complete simulation workload has passed these gates.

@@ -158,6 +158,8 @@ The host uses the full-precision series for history and the latest validated dis
 
 ## Verification
 
+For the independent high-accuracy matrix experiment, see the [Ozaki II benchmark instructions](ozaki/README.md) and [measurements](../docs/ozaki/README.md). The benchmark uses its own Wasm module and runs outside the viewer.
+
 From the repository root with bindings and npm packages prepared, install the Playwright browsers once. Linux may also require the system packages recommended by Playwright.
 
 ```sh
